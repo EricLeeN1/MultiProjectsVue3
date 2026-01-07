@@ -1,16 +1,16 @@
 <template>
   <div class="index-wrapper">
-    <el-row
+    <van-row
       v-for="(item, index) in projectLists"
       :key="index"
       class="project-item"
       justify="space-between"
-      align="middle"
+      align="center"
       @click="toApp(item)"
     >
-      <el-link type="primary">{{ item }}</el-link>
-      <el-button>查看详情</el-button>
-    </el-row>
+      <van-tag type="primary">{{ item }}</van-tag>
+      <van-button>查看详情</van-button>
+    </van-row>
   </div>
 </template>
 

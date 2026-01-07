@@ -1,5 +1,5 @@
 {
-  "name": "mpa-pc",
+  "name": "mpa-h5",
   "version": "0.0.1",
   "scripts": {
     "dev": "vite",
@@ -8,33 +8,29 @@
     "build:pro": "vite build --mode pro",
     "preview": "vite preview",
     "prettier": "prettier --write .",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "create-project": "node create-project.js",
+    "commit": "git-cz"
   },
   "dependencies": {
-    "@element-plus/icons-vue": "^2.3.1",
-    "@vitejs/plugin-legacy": "^6.1.1",
-    "@vitejs/plugin-vue": "^5.2.2",
-    "@vue/tsconfig": "^0.7.0",
     "@vueuse/core": "^7.5.3",
     "axios": "^0.24.0",
-    "element-plus": "^2.9.9",
-    "hook-fetch": "^0.0.9",
     "mockjs": "^1.1.0",
     "nprogress": "^0.2.0",
-    "pinia": "^2.0.0-rc.10",
-    "pinia-plugin-persistedstate": "^4.3.0",
-    "rollup-plugin-visualizer": "^5.14.0",
-    "sass": "1.48.0",
-    "terser": "^5.16.0",
-    "vite": "^6.3.1",
-    "vite-plugin-compression": "^0.4.0",
-    "vite-plugin-eslint": "^1.3.0",
-    "vite-plugin-mock": "^2.9.6",
+    "pinia": "^3.0.0",
+    "pinia-plugin-persistedstate": "^4.7.1",
+    "vant": "^4.9.22",
     "vue": "^3.5.13",
-    "vue-element-plus-x": "^1.1.6",
     "vue-router": "^4.5.0"
   },
   "devDependencies": {
+    "autoprefixer": "^10.4.2",
+    "amfe-flexible": "^2.2.1",
+    "animate.css": "^4.1.1",
+    "normalize.css": "^8.0.1",
+    "@vitejs/plugin-legacy": "^6.1.1",
+    "@vitejs/plugin-vue": "^5.2.2",
+    "@vue/tsconfig": "^0.7.0",
     "@commitlint/cli": "^16.0.2",
     "@commitlint/config-conventional": "^16.0.0",
     "@types/node": "^22.15.2",
@@ -54,11 +50,25 @@
     "husky": "^6.0.0",
     "lint-staged": "^12.1.7",
     "mrm": "^3.0.10",
+    "node-forge": "^1.3.1",
     "prettier": "^2.5.1",
+    "rollup-plugin-visualizer": "^5.14.0",
+    "sass": "1.48.0",
+    "terser": "^5.16.0",
+    "postcss": "^8.4.6",
+    "postcss-pxtorem": "^6.0.0",
     "typescript": "5.1.6",
     "unplugin-auto-import": "^19.1.2",
     "unplugin-vue-components": "^28.5.0",
+    "vite": "^6.3.1",
+    "vconsole": "^3.12.0",
+    "vite-plugin-optimize-persist": "^0.1.2",
+    "vite-plugin-compression": "^0.4.0",
+    "vite-plugin-eslint": "^1.3.0",
+    "vite-plugin-mock": "^2.9.6",
+    "vite-plugin-package-config": "^0.1.1",
     "vite-plugin-virtual-mpa": "^1.12.1",
+    "vite-plugin-vconsole": "^1.2.0",
     "vue-tsc": "^2.2.8"
   },
   "lint-staged": {
@@ -67,6 +77,36 @@
   "config": {
     "commitizen": {
       "path": "./node_modules/cz-customizable"
+    }
+  },
+  "vite": {
+    "optimizeDeps": {
+      "include": [
+        "@vueuse/core",
+        "amfe-flexible/index.js",
+        "axios",
+        "dayjs",
+        "echarts",
+        "js-base64",
+        "lodash",
+        "node-forge",
+        "nprogress",
+        "pinia",
+        "pinia-plugin-persist",
+        "vant",
+        "vant/es",
+        "vant/es/checkbox/style/index",
+        "vant/es/col/style/index",
+        "vant/es/icon/style/index",
+        "vant/es/nav-bar/style/index",
+        "vant/es/row/style/index",
+        "vant/es/swipe-item/style/index",
+        "vant/es/swipe/style/index",
+        "vant/es/toast/style",
+        "vconsole",
+        "vue",
+        "vue-router"
+      ]
     }
   }
 }

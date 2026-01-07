@@ -2,14 +2,18 @@ import { defineConfig, loadEnv } from "vite";
 import vue from "@vitejs/plugin-vue";
 import AutoImport from "unplugin-auto-import/vite"; // 依赖按需自动导入
 import Components from "unplugin-vue-components/vite";
-import { ElementPlusResolver } from "unplugin-vue-components/resolvers";
+import { VantResolver } from "unplugin-vue-components/resolvers";
 import { createMpaPlugin } from "vite-plugin-virtual-mpa";
 // import { viteMockServe } from "vite-plugin-mock"; // mock数据
 import visualizer from "rollup-plugin-visualizer"; // 包依赖分析可视化
 import compressPlugin from "vite-plugin-compression"; // 代码压缩
+import postCssPxToRem from "postcss-pxtorem";
+import autoprefixer from "autoprefixer";
 import path from "path";
 import eslintPlugin from "vite-plugin-eslint";
 import proxy from "./config/vite/proxy";
+import PkgConfig from "vite-plugin-package-config";
+import OptimizationPersist from "vite-plugin-optimize-persist"; // 资源预构建
 import {
   VITE_PORT,
   VITE_DROP_CONSOLE,
@@ -100,6 +104,8 @@ export default ({ mode, command }) => {
     base,
     plugins: [
       vue(),
+      PkgConfig(),
+      OptimizationPersist(),
       createDailyProjectsListPlugin({
         scanDir: "src/projects",
         outputDir: "src/generated",
@@ -175,11 +181,6 @@ export default ({ mode, command }) => {
               // alias
               ["useFetch", "useMyFetch"], // import { useFetch as useMyFetch } from '@vueuse/core',
             ],
-            "element-plus": [
-              "ElMessage",
-              // alias
-              // ["[from]", "[alias]"],
-            ],
             // axios: [
             //   // default imports
             //   ["default", "axios"], // import { default as axios } from 'axios',
@@ -194,11 +195,11 @@ export default ({ mode, command }) => {
 
         // custom resolvers
         // see https://github.com/antfu/unplugin-auto-import/pull/23/
-        resolvers: [ElementPlusResolver()],
+        resolvers: [VantResolver()],
       }),
       Components({
         dts: "src/components.d.ts",
-        resolvers: [ElementPlusResolver()],
+        resolvers: [VantResolver()],
       }),
       eslintPlugin({
         // 配置
@@ -246,6 +247,28 @@ export default ({ mode, command }) => {
         scss: {
           additionalData: '@import "@/assets/styles/var.scss";',
         },
+      },
+      postcss: {
+        plugins: [
+          autoprefixer({
+            overrideBrowserslist: [
+              "Android 4.1",
+              "iOS 7.1",
+              "Chrome > 31",
+              "ff > 31",
+              "ie >= 8",
+              "> 1%",
+            ],
+            grid: true,
+          }),
+          postCssPxToRem({
+            rootValue({ file }) {
+              return 37.5; // （设计稿/10）1rem的大小
+            },
+            propList: ["*"], // 需要转换的属性，这里选择全部都进行转换
+            minPixelValue: 2,
+          }),
+        ],
       },
     },
     build: buildConfig,

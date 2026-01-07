@@ -33,6 +33,7 @@ module.exports = {
     "no-undef": "off",
     "vue/multi-word-component-names": "off",
     "no-inner-declarations": "off",
+    "@typescript-eslint/no-var-requires": "off",
   },
   globals: {
     defineProps: "readonly",
