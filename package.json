@@ -8,7 +8,9 @@
     "build:pro": "vite build --mode pro",
     "preview": "vite preview",
     "prettier": "prettier --write .",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "copy-template": "node copyDirectory.ts",
+    "commit": "git-cz"
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.1",
